@@ -1,51 +1,75 @@
 "use client";
 
-interface Props { score: number; label: string; size?: number; }
+interface Props { score: number; label: string; }
 
 const colorFor = (score: number) => {
-  if (score < 25) return "#00ff87";
-  if (score < 50) return "#ffd166";
-  if (score < 75) return "#ff8c42";
-  return "#ff4d6d";
+  if (score < 25) return "var(--green)";
+  if (score < 50) return "var(--yellow)";
+  if (score < 75) return "var(--orange)";
+  return "var(--red)";
 };
 
-export function RiskDial({ score, label, size = 180 }: Props) {
-  const r = (size / 2) - 20;
-  const cx = size / 2;
-  const cy = size / 2;
-  const circumference = Math.PI * r; // half circle
-  const progress = (score / 100) * circumference;
+const bgFor = (score: number) => {
+  if (score < 25) return "var(--green-dim)";
+  if (score < 50) return "var(--yellow-dim)";
+  if (score < 75) return "rgba(255,107,53,0.08)";
+  return "var(--red-dim)";
+};
+
+export function RiskDial({ score, label }: Props) {
   const color = colorFor(score);
+  const bg    = bgFor(score);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <svg width={size} height={size / 2 + 20} viewBox={`0 0 ${size} ${size / 2 + 20}`}>
-        {/* Track */}
-        <path
-          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
-          fill="none"
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-        {/* Progress */}
-        <path
-          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
-          fill="none"
-          stroke={color}
-          strokeWidth="12"
-          strokeLinecap="round"
-          strokeDasharray={`${progress} ${circumference}`}
-          style={{ transition: "stroke-dasharray 1s ease, stroke 0.5s ease", filter: `drop-shadow(0 0 8px ${color}88)` }}
-        />
-        {/* Score */}
-        <text x={cx} y={cy - 8} textAnchor="middle" fill={color} fontSize="38" fontWeight="800" fontFamily="Syne, sans-serif">
-          {score}
-        </text>
-        <text x={cx} y={cy + 16} textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="13" fontFamily="DM Mono, monospace">
-          {label}
-        </text>
-      </svg>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+      {/* Big number */}
+      <div style={{
+        fontFamily: "var(--font-mono)",
+        fontSize: 72,
+        fontWeight: 600,
+        lineHeight: 1,
+        color,
+        letterSpacing: "-2px",
+        animation: "countup 0.6s ease both",
+      }}>
+        {score}
+      </div>
+      <div style={{
+        fontFamily: "var(--font-mono)",
+        fontSize: 10,
+        letterSpacing: "0.12em",
+        color: "var(--text-3)",
+        textTransform: "uppercase",
+        marginBottom: 10,
+      }}>
+        / 100
+      </div>
+      {/* Label pill */}
+      <div style={{
+        background: bg,
+        border: `1px solid ${color}33`,
+        borderRadius: 4,
+        padding: "4px 14px",
+        fontFamily: "var(--font-mono)",
+        fontSize: 11,
+        fontWeight: 600,
+        letterSpacing: "0.1em",
+        textTransform: "uppercase",
+        color,
+      }}>
+        {label}
+      </div>
+      {/* Bar */}
+      <div style={{ width: "100%", height: 3, background: "var(--surface-3)", borderRadius: 2, marginTop: 14, overflow: "hidden" }}>
+        <div style={{
+          height: "100%",
+          width: `${score}%`,
+          background: color,
+          borderRadius: 2,
+          transition: "width 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+          boxShadow: `0 0 8px ${color}66`,
+        }} />
+      </div>
     </div>
   );
 }
