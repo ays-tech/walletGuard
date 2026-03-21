@@ -9,7 +9,7 @@ AI-powered DeFi risk scanner & auto-fixer on Base. Scan Aerodrome LP positions, 
 ### 1. Clone & install
 
 ```bash
-git clone <repo>
+git clone  the repo
 cd wallet-guard
 npm install
 ```
@@ -129,4 +129,6 @@ User clicks action → POST /api/simulate
   ├─ Tenderly Virtual TestNet fork → exact before/after delta
   └─ Fallback: estimated numbers (if no Tenderly key)
 User confirms → ERC-4337 UserOperation via Pimlico bundler
+
+more updates coming sooon
 ```
