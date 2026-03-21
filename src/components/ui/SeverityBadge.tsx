@@ -1,16 +1,11 @@
-type Severity = "low" | "medium" | "high" | "critical";
-
-const map: Record<Severity, string> = {
-  low:      "tag tag-green",
-  medium:   "tag tag-yellow",
-  high:     "tag tag-orange",
-  critical: "tag tag-red",
+type Severity = "low"|"medium"|"high"|"critical";
+const cfg: Record<Severity,{cls:string;label:string}> = {
+  low:      { cls:"badge-emerald", label:"Low" },
+  medium:   { cls:"badge-amber",   label:"Medium" },
+  high:     { cls:"badge-coral",   label:"High" },
+  critical: { cls:"badge-rose",    label:"Critical" },
 };
-
-const labels: Record<Severity, string> = {
-  low: "Low", medium: "Medium", high: "High", critical: "Critical",
-};
-
 export function SeverityBadge({ severity }: { severity: Severity }) {
-  return <span className={map[severity]}>{labels[severity]}</span>;
+  const { cls, label } = cfg[severity];
+  return <span className={`badge ${cls}`}>{label}</span>;
 }

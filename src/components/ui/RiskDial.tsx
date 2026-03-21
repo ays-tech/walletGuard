@@ -1,74 +1,51 @@
 "use client";
-
 interface Props { score: number; label: string; }
 
-const colorFor = (score: number) => {
-  if (score < 25) return "var(--green)";
-  if (score < 50) return "var(--yellow)";
-  if (score < 75) return "var(--orange)";
-  return "var(--red)";
-};
-
-const bgFor = (score: number) => {
-  if (score < 25) return "var(--green-dim)";
-  if (score < 50) return "var(--yellow-dim)";
-  if (score < 75) return "rgba(255,107,53,0.08)";
-  return "var(--red-dim)";
-};
+function colorFor(s: number) {
+  if (s < 25) return "var(--emerald)";
+  if (s < 50) return "var(--amber)";
+  if (s < 75) return "var(--coral)";
+  return "var(--rose)";
+}
 
 export function RiskDial({ score, label }: Props) {
   const color = colorFor(score);
-  const bg    = bgFor(score);
+  const r = 52, cx = 68, cy = 72;
+  const arc = Math.PI * r;
+  const progress = (score / 100) * arc;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-      {/* Big number */}
-      <div style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 72,
-        fontWeight: 600,
-        lineHeight: 1,
-        color,
-        letterSpacing: "-2px",
-        animation: "countup 0.6s ease both",
-      }}>
-        {score}
+    <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:10 }}>
+      <div style={{ position:"relative" }}>
+        <svg width={136} height={84} viewBox="0 0 136 84">
+          <defs>
+            <linearGradient id="riskGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stopColor="var(--emerald)" />
+              <stop offset="50%"  stopColor="var(--amber)" />
+              <stop offset="100%" stopColor="var(--rose)" />
+            </linearGradient>
+          </defs>
+          {/* Track */}
+          <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`}
+            fill="none" stroke="var(--s3)" strokeWidth="9" strokeLinecap="round" />
+          {/* Progress */}
+          <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`}
+            fill="none" stroke="url(#riskGrad)" strokeWidth="9" strokeLinecap="round"
+            strokeDasharray={`${progress} ${arc}`}
+            style={{ filter:`drop-shadow(0 0 8px ${color}66)`, transition:"stroke-dasharray .8s cubic-bezier(.16,1,.3,1)" }} />
+        </svg>
+        {/* Score overlay */}
+        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"flex-end", paddingBottom:4 }}>
+          <span className="mono" style={{ fontSize:40, fontWeight:600, lineHeight:1, color, letterSpacing:"-1px", animation:"count .5s ease both" }}>{score}</span>
+        </div>
       </div>
-      <div style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 10,
-        letterSpacing: "0.12em",
-        color: "var(--text-3)",
-        textTransform: "uppercase",
-        marginBottom: 10,
-      }}>
-        / 100
-      </div>
-      {/* Label pill */}
-      <div style={{
-        background: bg,
-        border: `1px solid ${color}33`,
-        borderRadius: 4,
-        padding: "4px 14px",
-        fontFamily: "var(--font-mono)",
-        fontSize: 11,
-        fontWeight: 600,
-        letterSpacing: "0.1em",
-        textTransform: "uppercase",
-        color,
-      }}>
-        {label}
+      {/* Label */}
+      <div style={{ background:`${color}18`, border:`1px solid ${color}33`, borderRadius:"var(--r-xs)", padding:"3px 12px" }}>
+        <span className="mono" style={{ fontSize:10, fontWeight:600, letterSpacing:".1em", textTransform:"uppercase", color }}>{label} Risk</span>
       </div>
       {/* Bar */}
-      <div style={{ width: "100%", height: 3, background: "var(--surface-3)", borderRadius: 2, marginTop: 14, overflow: "hidden" }}>
-        <div style={{
-          height: "100%",
-          width: `${score}%`,
-          background: color,
-          borderRadius: 2,
-          transition: "width 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-          boxShadow: `0 0 8px ${color}66`,
-        }} />
+      <div style={{ width:136, height:2, background:"var(--s3)", borderRadius:1, overflow:"hidden" }}>
+        <div style={{ height:"100%", width:`${score}%`, background:`linear-gradient(90deg,var(--emerald),var(--amber),var(--rose))`, transition:"width .8s cubic-bezier(.16,1,.3,1)" }} />
       </div>
     </div>
   );
