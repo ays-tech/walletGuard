@@ -1,62 +1,64 @@
 {
   "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\coinbaseWallet.js -> @coinbase/wallet-sdk": {
-    "id": "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\coinbaseWallet.js -> @coinbase/wallet-sdk",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\metaMask.js -> @metamask/sdk": {
-    "id": "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\metaMask.js -> @metamask/sdk",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\safe.js -> @safe-global/safe-apps-provider": {
-    "id": "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\safe.js -> @safe-global/safe-apps-provider",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\safe.js -> @safe-global/safe-apps-sdk": {
-    "id": "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\safe.js -> @safe-global/safe-apps-sdk",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\walletConnect.js -> @walletconnect/ethereum-provider": {
-    "id": "..\\node_modules\\@wagmi\\connectors\\dist\\esm\\walletConnect.js -> @walletconnect/ethereum-provider",
+    "id": 9034,
     "files": [
-      "static/chunks/_app-pages-browser_node_modules_walletconnect_ethereum-provider_dist_index_es_js.js"
+      "static/chunks/34.aa9a10fb65378491.js",
+      "static/chunks/883.a6a890ce5b31882f.js"
     ]
   },
   "..\\node_modules\\@walletconnect\\ethereum-provider\\dist\\index.es.js -> @walletconnect/modal": {
-    "id": "..\\node_modules\\@walletconnect\\ethereum-provider\\dist\\index.es.js -> @walletconnect/modal",
+    "id": 5318,
     "files": [
-      "static/chunks/_app-pages-browser_node_modules_walletconnect_modal_dist_index_js.js"
+      "static/chunks/318.f6241bf813519e93.js"
     ]
   },
   "..\\node_modules\\@walletconnect\\modal\\dist\\index.js -> @walletconnect/modal-ui": {
-    "id": "..\\node_modules\\@walletconnect\\modal\\dist\\index.js -> @walletconnect/modal-ui",
+    "id": 866,
     "files": [
-      "static/chunks/_app-pages-browser_node_modules_walletconnect_modal-ui_dist_index_js.js"
+      "static/chunks/866.a7b7c128447d53ce.js"
     ]
   },
   "..\\node_modules\\viem\\_esm\\actions\\public\\call.js -> ../../utils/ccip.js": {
-    "id": "..\\node_modules\\viem\\_esm\\actions\\public\\call.js -> ../../utils/ccip.js",
-    "files": [
-      "static/chunks/_app-pages-browser_node_modules_viem__esm_utils_ccip_js.js"
-    ]
+    "id": null,
+    "files": []
   },
   "..\\node_modules\\viem\\_esm\\utils\\rpc\\webSocket.js -> isows": {
-    "id": "..\\node_modules\\viem\\_esm\\utils\\rpc\\webSocket.js -> isows",
+    "id": null,
     "files": []
   },
   "..\\node_modules\\viem\\_esm\\utils\\signature\\recoverPublicKey.js -> @noble/curves/secp256k1": {
-    "id": "..\\node_modules\\viem\\_esm\\utils\\signature\\recoverPublicKey.js -> @noble/curves/secp256k1",
+    "id": null,
     "files": []
   },
   "app\\page.tsx -> @/components/ui/AutoRedirect": {
-    "id": "app\\page.tsx -> @/components/ui/AutoRedirect",
+    "id": 7460,
     "files": [
-      "static/chunks/_app-pages-browser_src_components_ui_AutoRedirect_tsx.js"
+      "static/chunks/842-c0b5940025e1cb13.js",
+      "static/chunks/460.eed75a746e50b322.js"
     ]
   },
   "components\\ui\\ConnectButton.tsx -> ./ConnectButtonInner": {
-    "id": "components\\ui\\ConnectButton.tsx -> ./ConnectButtonInner",
+    "id": 6208,
     "files": [
-      "static/chunks/_app-pages-browser_src_components_ui_ConnectButtonInner_tsx.js"
+      "static/chunks/842-c0b5940025e1cb13.js",
+      "static/chunks/433-cf49fe81950148a8.js",
+      "static/chunks/208.014e0ebf73cf6e05.js"
     ]
   }
 }
